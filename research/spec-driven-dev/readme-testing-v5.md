@@ -378,6 +378,19 @@ Agree target values before shadow mode starts, so results are judged against cri
 | Time and cost budget per run | Per repository or per risk tier | Team + platform |
 | Record store and retention | Existing audit store or a new service | Platform + compliance |
 
+
+## Extensions
+
+- knowledge graph of repository as improved context for coding agent
+  - DeepWiki in Devin
+  - https://github.com/Graphify-Labs/graphify
+
+- repo-base
+  - a meta-data-base of SDCL ecosystem: architecture, tech-stack, code, product, team, developer, user-base, use-case
+
+- build an ECS app like Devin for RIA as the dedicated docker test/build env
+
+
 ## Appendix A: OpenSpec vs. GitHub Spec Kit for RIA
 
 Both tools support spec-driven development but target different workflows. RIA evaluates incremental PRs in a brownfield codebase, so the comparison focuses on how each tool helps RIA find intended behavior and trace it to test evidence.
