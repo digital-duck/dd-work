@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evolving RIA with OpenSpec</title>
+<title>OpenSpec &amp; RIA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -189,9 +189,9 @@ body:hover #bar,#bar.show{opacity:1}
 <div id="stage">
 <section id="cover" class="dark" style="justify-content:space-between" data-transition="fade">
 <div class="head" style="gap:32px">
-<p class="eyebrow">Release Integrity Agent · Proposal v5</p>
-<h1 style="width:1400px">Evolving RIA with OpenSpec</h1>
-<p class="lead" style="width:1300px">Independent, evidence-backed PR review and testing for a brownfield codebase</p>
+<p class="eyebrow">Release Integrity Agent</p>
+<h1 style="width:1400px">OpenSpec &amp; RIA</h1>
+<p class="lead" style="width:1300px">A spec-driven development case study: OpenSpec as the source of intent for independent, evidence-backed PR review and testing</p>
 </div>
 <div class="row" style="align-items:center;justify-content:space-between">
 <div class="row" style="gap:20px">
@@ -199,9 +199,9 @@ body:hover #bar,#bar.show{opacity:1}
 <p class="chip warn">WARNING</p>
 <p class="chip go">GO</p>
 </div>
-<p class="small">December 2026 · Humans still decide every merge</p>
+<p class="small">Humans still decide every merge</p>
 </div>
-<aside>This deck summarizes readme-testing-v5: how RIA, which already scores outage risk for a PR, becomes an independent reviewer that traces each PR to intended behavior, checks and adds tests, runs them in isolation, and returns NO_GO, WARNING or GO. The last content slide summarizes the Opus review of v4 and what changed in v5.</aside>
+<aside>A case study in practicing spec-driven development with OpenSpec, using RIA as the subject. RIA already scores outage risk for each PR; this deck, based on readme-testing-v5, shows how living specs and change deltas let it become an independent reviewer that traces each PR to intended behavior, checks and adds tests, runs them in isolation, and returns NO_GO, WARNING or GO. The review-summary slide covers what changed from v4 to v5.</aside>
 </section>
 <section id="summary">
 <div class="head">
@@ -855,21 +855,21 @@ body:hover #bar,#bar.show{opacity:1}
 </section>
 <section id="close" class="dark">
 <div class="head">
-<p class="eyebrow">Next steps</p>
-<h2>From proposal to pilot</h2>
+<p class="eyebrow">Next steps · the case study</p>
+<h2>Practicing spec-driven development on RIA</h2>
 </div>
 <div class="grid3 fill">
-<div class="rise" style="--i:0;display:flex;flex-direction:column;gap:16px"><p class="statement" style="font-size:96px;color:#E8A33D">1</p><h3>Settle the open decisions</h3><p>Delta lookup, scenario IDs, gap severity, overlay location and limits.</p></div>
-<div class="rise" style="--i:1;display:flex;flex-direction:column;gap:16px"><p class="statement" style="font-size:96px;color:#E8A33D">2</p><h3>Bootstrap 2–3 capabilities</h3><p>Curated past PRs, owner-reviewed specs, holdout check.</p></div>
-<div class="rise" style="--i:2;display:flex;flex-direction:column;gap:16px"><p class="statement" style="font-size:96px;color:#E8A33D">3</p><h3>Start shadow mode</h3><p>Agree metric targets first, then compare RIA with human decisions.</p></div>
+<div class="rise" style="--i:0;display:flex;flex-direction:column;gap:16px"><p class="statement" style="font-size:96px;color:#E8A33D">1</p><h3>Specs first</h3><p>Bootstrap owner-reviewed living specs for 2–3 RIA capabilities from curated past PRs, with a holdout check.</p></div>
+<div class="rise" style="--i:1;display:flex;flex-direction:column;gap:16px"><p class="statement" style="font-size:96px;color:#E8A33D">2</p><h3>Change through deltas</h3><p>Every RIA change starts as an OpenSpec proposal, is validated, reviewed against its delta, and archived after merge.</p></div>
+<div class="rise" style="--i:2;display:flex;flex-direction:column;gap:16px"><p class="statement" style="font-size:96px;color:#E8A33D">3</p><h3>Measure in shadow mode</h3><p>Agree metric targets first, then compare RIA’s verdicts with human decisions and later incidents.</p></div>
 </div>
-<p class="small">To check: OpenSpec conventions against the installed version. Policy dates and thresholds are placeholders.</p>
+<p class="small">Before starting: settle the open decisions. To check: OpenSpec conventions against the installed version; policy dates and thresholds are placeholders.</p>
 <div class="foot"><p>RIA × OpenSpec</p><div class="pageno"></div></div>
-<aside>Close on the ask: agreement on the open decisions so bootstrapping and shadow mode can start.</aside>
+<aside>The case study applies the method twice: RIA is built spec-first with OpenSpec, and RIA in turn uses OpenSpec specs and deltas to review other PRs. The open decisions slide lists what must be agreed before bootstrapping and shadow mode can start.</aside>
 </section>
 </div>
 <div id="notes"></div>
-<div id="bar"><span>Evolving RIA with OpenSpec · ← → to navigate · N notes · F fullscreen · Ctrl+P for PDF</span>
+<div id="bar"><span>OpenSpec &amp; RIA · ← → to navigate · N notes · F fullscreen · Ctrl+P for PDF</span>
 <span><span id="count"></span><button id="prev">Prev</button><button id="next">Next</button><button id="nbtn">Notes</button><button id="fbtn">Full screen</button></span></div>
 <script>
 
