@@ -153,6 +153,13 @@ section.accent { background: var(--accent); }
 .accent .foot p, .accent .pageno::before { color: var(--dark); }
 .code-note { font-size: 24px; color: var(--body); }
 
+/* Table of contents */
+.toc-col { display: flex; flex-direction: column; gap: 6px; }
+.toc-sec { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-ink); margin-top: 18px; }
+.toc-item { font-size: 26px; line-height: 1.35; color: var(--dark); }
+.toc-item a { color: var(--dark); text-decoration: none; }
+.toc-n { color: var(--accent-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
 
 html,body{margin:0;height:100%;background:#0B1324;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
@@ -167,6 +174,7 @@ x-shape[kind="arrow-right"]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 1
 x-icon{display:inline-block;flex:none}
 x-icon svg{width:100%;height:100%;display:block}
 .pageno::before{content:attr(data-n)!important}
+.toc-item a:hover{color:#9A4F12;text-decoration:underline}
 #bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;
   padding:8px 16px;font:14px Inter,Arial,sans-serif;color:#C3CCDB;background:rgba(11,19,36,.85);opacity:0;transition:opacity .3s}
 body:hover #bar,#bar.show{opacity:1}
@@ -202,6 +210,57 @@ body:hover #bar,#bar.show{opacity:1}
 <p class="small">Humans still decide every merge</p>
 </div>
 <aside>A case study in practicing spec-driven development with OpenSpec, using RIA as the subject. RIA already scores outage risk for each PR; this deck, based on readme-testing-v5, shows how living specs and change deltas let it become an independent reviewer that traces each PR to intended behavior, checks and adds tests, runs them in isolation, and returns NO_GO, WARNING or GO. The review-summary slide covers what changed from v4 to v5.</aside>
+</section>
+<section id="toc">
+<div class="head">
+<p class="eyebrow">Contents</p>
+<h2>Thirty-one slides in six parts</h2>
+</div>
+<div class="grid3 fill">
+<div class="toc-col rise" style="--i:0">
+<p class="toc-sec">Overview</p>
+<p class="toc-item"><span class="toc-n">03</span>&#160;&#160;<a href="#slide-3">Summary</a></p>
+<p class="toc-item"><span class="toc-n">04</span>&#160;&#160;<a href="#slide-4">Context and goal</a></p>
+<p class="toc-item"><span class="toc-n">05</span>&#160;&#160;<a href="#slide-5">Why OpenSpec</a></p>
+<p class="toc-sec">Design</p>
+<p class="toc-item"><span class="toc-n">06</span>&#160;&#160;<a href="#slide-6">Bootstrapping living specs</a></p>
+<p class="toc-item"><span class="toc-n">07</span>&#160;&#160;<a href="#slide-7">Proposed capabilities</a></p>
+<p class="toc-item"><span class="toc-n">08</span>&#160;&#160;<a href="#slide-8">Candidate identity</a></p>
+<p class="toc-item"><span class="toc-n">09</span>&#160;&#160;<a href="#slide-9">PR workflow</a></p>
+<p class="toc-item"><span class="toc-n">10</span>&#160;&#160;<a href="#slide-10">Full workflow diagram</a></p>
+<p class="toc-item"><span class="toc-n">11</span>&#160;&#160;<a href="#slide-11">OpenSpec conventions</a></p>
+</div>
+<div class="toc-col rise" style="--i:1">
+<p class="toc-sec">Safety and evidence</p>
+<p class="toc-item"><span class="toc-n">12</span>&#160;&#160;<a href="#slide-12">Independent review</a></p>
+<p class="toc-item"><span class="toc-n">13</span>&#160;&#160;<a href="#slide-13">Trust boundaries and security</a></p>
+<p class="toc-item"><span class="toc-n">14</span>&#160;&#160;<a href="#slide-14">Test review</a></p>
+<p class="toc-item"><span class="toc-n">15</span>&#160;&#160;<a href="#slide-15">Traceability</a></p>
+<p class="toc-item"><span class="toc-n">16</span>&#160;&#160;<a href="#slide-16">Isolated test and CI runs</a></p>
+<p class="toc-item"><span class="toc-n">17</span>&#160;&#160;<a href="#slide-17">Bounded self-healing</a></p>
+<p class="toc-item"><span class="toc-n">18</span>&#160;&#160;<a href="#slide-18">Failure classification</a></p>
+<p class="toc-sec">Verdict</p>
+<p class="toc-item"><span class="toc-n">19</span>&#160;&#160;<a href="#slide-19">The model finds, the policy decides</a></p>
+<p class="toc-item"><span class="toc-n">20</span>&#160;&#160;<a href="#slide-20">Verdict policy</a></p>
+<p class="toc-item"><span class="toc-n">21</span>&#160;&#160;<a href="#slide-21">Policy as code</a></p>
+<p class="toc-item"><span class="toc-n">22</span>&#160;&#160;<a href="#slide-22">PR summary</a></p>
+<p class="toc-item"><span class="toc-n">23</span>&#160;&#160;<a href="#slide-23">Persistent record</a></p>
+</div>
+<div class="toc-col rise" style="--i:2">
+<p class="toc-sec">Rollout</p>
+<p class="toc-item"><span class="toc-n">24</span>&#160;&#160;<a href="#slide-24">Rollout phases</a></p>
+<p class="toc-item"><span class="toc-n">25</span>&#160;&#160;<a href="#slide-25">Pilot metrics</a></p>
+<p class="toc-item"><span class="toc-n">26</span>&#160;&#160;<a href="#slide-26">Open decisions</a></p>
+<p class="toc-sec">Appendices</p>
+<p class="toc-item"><span class="toc-n">27</span>&#160;&#160;<a href="#slide-27">OpenSpec vs. Spec Kit</a></p>
+<p class="toc-item"><span class="toc-n">28</span>&#160;&#160;<a href="#slide-28">Testing levels</a></p>
+<p class="toc-item"><span class="toc-n">29</span>&#160;&#160;<a href="#slide-29">tasks.md templates</a></p>
+<p class="toc-item"><span class="toc-n">30</span>&#160;&#160;<a href="#slide-30">Opus review summary</a></p>
+<p class="toc-item"><span class="toc-n">31</span>&#160;&#160;<a href="#slide-31">Next steps</a></p>
+</div>
+</div>
+<div class="foot"><p>RIA × OpenSpec · select a title to jump to that slide</p><div class="pageno"></div></div>
+<aside>Contents. Each title links to its slide. The six parts match the deck’s sections: overview, design, safety and evidence, verdict, rollout, and appendices.</aside>
 </section>
 <section id="summary">
 <div class="head">
@@ -904,7 +963,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'f' || e.key === 'F') toggleFull();
 });
 function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-stage.addEventListener('click', e => { show(e.clientX > innerWidth / 3 ? cur + 1 : cur - 1); });
+stage.addEventListener('click', e => { if (e.target.closest('a')) return; show(e.clientX > innerWidth / 3 ? cur + 1 : cur - 1); });
 let tx = null;
 addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
 addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); tx = null; });
@@ -913,6 +972,7 @@ document.getElementById('next').onclick = () => show(cur + 1);
 document.getElementById('nbtn').onclick = () => notes.classList.toggle('show');
 document.getElementById('fbtn').onclick = toggleFull;
 addEventListener('resize', fit);
+addEventListener('hashchange', () => { const h = location.hash.match(/slide-(\d+)/); if (h && +h[1] - 1 !== cur) show(+h[1] - 1); });
 fit();
 const m = location.hash.match(/slide-(\d+)/);
 show(m ? +m[1] - 1 : 0);
