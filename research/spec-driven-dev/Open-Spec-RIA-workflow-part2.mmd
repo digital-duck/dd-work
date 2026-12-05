@@ -1,0 +1,21 @@
+flowchart LR
+    K[Run checks in isolated,<br/>secret-free environment<br/>Testcontainers for dependencies] --> M{Required and<br/>RIA checks pass?}
+    M -- Yes --> N[Collect findings, evidence,<br/>and limitations]
+    M -- No --> O{Classify failure<br/>with evidence}
+    O -- Product defect --> P[Preserve failing<br/>test and evidence]
+    O -- Test or harness issue --> Q{Repair<br/>attempts left?}
+    Q -- Yes --> R[Propose bounded repair<br/>as a new candidate]
+    R --> K
+    Q -- No --> S[Report unresolved failure]
+    O -- Infrastructure issue --> S2[Bounded retry or report<br/>unavailable evidence]
+    P --> T[Apply verdict policy<br/>to structured findings]
+    N --> T
+    S --> T
+    S2 --> T
+    T --> U[Persist run, verdict,<br/>evidence, linked record IDs]
+    U --> V[Publish PR summary<br/>and evidence links]
+    V --> W[Human reviews<br/>and decides]
+    W --> X[Capture decision, feedback,<br/>and any override]
+    X --> Y[Link later release<br/>outcome and incidents]
+    classDef cont fill:#13203A,stroke:#13203A,color:#FBFBF8
+    class K cont

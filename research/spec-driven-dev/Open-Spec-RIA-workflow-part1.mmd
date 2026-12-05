@@ -1,0 +1,16 @@
+flowchart LR
+    A([PR opened or updated]) --> B[Pin head SHA and base SHA<br/>Identify authoring workflow]
+    B --> C[Collect Jira/requirements, diff,<br/>OpenSpec context, CI state,<br/>and release/incident records]
+    C --> D{Matching<br/>OpenSpec delta?}
+    D -- Yes --> E[Compare diff with delta<br/>and living specs]
+    D -- No or stale --> F[Record traceability gap]
+    E --> G[Independent review:<br/>code, scenarios, tests,<br/>outage risk]
+    F --> G
+    G --> H[Map existing tests<br/>to changed behavior]
+    H --> I{Coverage<br/>sufficient?}
+    I -- No --> J[Generate focused tests<br/>as a visible overlay]
+    I -- Yes --> K[Run checks in isolated,<br/>secret-free environment<br/>Testcontainers for dependencies]
+    J --> K
+    B -. New push during run .-> Z[Cancel run; mark<br/>verdict superseded]
+    classDef cont fill:#13203A,stroke:#13203A,color:#FBFBF8
+    class K cont
