@@ -179,8 +179,10 @@ x-icon svg{width:100%;height:100%;display:block}
   padding:8px 16px;font:14px Inter,Arial,sans-serif;color:#C3CCDB;background:rgba(11,19,36,.85);opacity:0;transition:opacity .3s}
 body:hover #bar,#bar.show{opacity:1}
 #bar button{background:none;border:1px solid #3A4A66;color:#FBFBF8;border-radius:6px;padding:4px 12px;margin-left:6px;cursor:pointer;font:inherit}
-#notes{position:fixed;right:16px;bottom:52px;width:min(520px,40vw);max-height:40vh;overflow:auto;display:none;
-  background:#FBFBF8;color:#13203A;border-radius:10px;padding:16px 20px;font:16px/1.5 Inter,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#notes{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;width:50vw;box-sizing:border-box;max-height:40vh;overflow:auto;display:none;
+  background:rgba(255,244,214,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(214,170,60,.55);
+  color:#2B2A26;border-radius:10px;padding:14px 20px;font:16px/1.5 Inter,Arial,sans-serif;box-shadow:0 6px 24px rgba(15,22,35,.22)}
+@media (max-width:760px){#notes{width:calc(100vw - 16px)}}
 #notes.show{display:block}
 @media print{
   @page{size:1920px 1080px;margin:0}
@@ -803,37 +805,44 @@ body:hover #bar,#bar.show{opacity:1}
 <h2>What the team still has to decide</h2>
 </div>
 <table style="font-size:24px">
-<tr class="th"><th style="width:32%">Decision</th><th style="width:48%">Options</th><th style="width:20%">Owner</th></tr>
+<tr class="th"><th style="width:32%">Decision</th><th style="width:48%">Options or decision</th><th style="width:20%">Owner</th></tr>
 <tr><td>How RIA locates the delta</td><td>PR template field, branch naming, PR label</td><td>Team</td></tr>
 <tr class="band"><td>Scenario ID convention</td><td>[REQ-nnn-Sn] in headings, or name mapping</td><td>Team</td></tr>
 <tr><td>Traceability gap severity</td><td>WARNING everywhere, or NO_GO on critical paths</td><td>Team + risk owner</td></tr>
-<tr class="band"><td>Where overlay tests live</td><td>Patch on the run, or an RIA-owned branch</td><td>Team</td></tr>
+<tr class="band"><td>Where overlay tests live</td><td><b>Decided:</b> a dedicated RIA branch, prefixed with the Jira story key from the RIA board</td><td>Team</td></tr>
 <tr><td>Base-branch drift rerun rule</td><td>Always, file overlap, or merge queue only</td><td>Team</td></tr>
 <tr class="band"><td>Reviewer model routing</td><td>Different model, or different provider for high risk</td><td>Team + security</td></tr>
 <tr><td>Repair and flakiness limits</td><td>For example 2 attempts and 5 reruns</td><td>Team</td></tr>
 <tr class="band"><td>Time and cost budget</td><td>Per repository or per risk tier</td><td>Team + platform</td></tr>
-<tr><td>Record store and retention</td><td>Existing audit store or a new service</td><td>Platform + compliance</td></tr>
+<tr><td>Record store and retention</td><td><b>Decided:</b> AWS S3 for reports and logs, DynamoDB for run records; retention still open</td><td>Platform + compliance</td></tr>
 </table>
 <div class="foot"><p>RIA × OpenSpec</p><div class="pageno"></div></div>
-<aside>Each of these is a policy choice that v5 deliberately leaves to the team rather than encoding as an agent assumption.</aside>
+<aside>Each of these is a policy choice that v5 deliberately leaves to the team rather than encoding as an agent assumption. Two are now decided. Overlay tests live on a dedicated RIA branch prefixed with the Jira story key from the RIA board, the pattern that worked for the upgrade agent. Records go to AWS: S3 for reports and logs, DynamoDB for run records; the retention period is still open.</aside>
 </section>
-<section id="appendix-a">
+<section id="appendix-a" style="padding-top:104px">
 <div class="head">
-<p class="eyebrow">Appendix A</p>
-<h2>OpenSpec vs. GitHub Spec Kit for RIA</h2>
+<p class="eyebrow">Appendix A · Spec-driven development</p>
+<h2>OpenSpec vs. GitHub Spec Kit</h2>
 </div>
-<table style="font-size:24px">
-<tr class="th"><th style="width:24%">Consideration</th><th style="width:38%">OpenSpec</th><th style="width:38%">GitHub Spec Kit</th></tr>
-<tr><td>Change orientation</td><td>Deltas against living specs</td><td>Feature spec, plan and task artifacts</td></tr>
-<tr class="band"><td>Brownfield PR fit</td><td>Natural when current behavior is in maintained specs</td><td>Usable, but heavy for small PRs</td></tr>
-<tr><td>Two coding agents</td><td>A shared delta convention gives both a common change record</td><td>Team must keep both agents’ artifacts consistent</td></tr>
-<tr class="band"><td>Regression context</td><td>Living specs show what must not change</td><td>No single current-state baseline unless maintained</td></tr>
+<p style="font-size:25px;line-height:1.4;color:#13203A;margin:0">Spec-driven development (SDD) makes a written spec, not the prompt or the code, the source of intent that people and AI agents plan, build and review against. Both tools practice it with different emphasis: see <a href="https://ranthebuilder.cloud/blog/i-tested-three-spec-driven-ai-tools-here-s-my-honest-take/" target="_blank" rel="noopener" style="color:#1F5FBF">(†) one practitioner’s hands-on comparison and ratings</a>.</p>
+<table style="font-size:21px">
+<tr class="th"><th style="width:22%">Consideration</th><th style="width:39%">OpenSpec</th><th style="width:39%">GitHub Spec Kit</th></tr>
+<tr><td>URL</td><td><a href="https://github.com/Fission-AI/openspec" target="_blank" rel="noopener" style="color:#1F5FBF">github.com/Fission-AI/openspec</a></td><td><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener" style="color:#1F5FBF">github.com/github/spec-kit</a></td></tr>
+<tr class="band"><td>Core idea</td><td>Living specs describe current behavior; each change is a delta</td><td>Per feature: spec, plan and tasks, under a “constitution”</td></tr>
+<tr><td>Workflow</td><td>Propose → apply → archive (deltas merge into the specs)</td><td>Specify → clarify → plan → tasks → implement → converge</td></tr>
+<tr class="band"><td>Unit of work</td><td>A change folder: proposal, tasks, spec deltas</td><td>A feature folder: spec, plan, tasks</td></tr>
+<tr><td>Sweet spot</td><td>Brownfield (1 → N): evolving an existing system</td><td>Greenfield (0 → 1) and large initiatives</td></tr>
+<tr class="band"><td>Scores 1–5 (†)</td><td><b>4.00</b> overall · spec quality 4 · review checkpoints 5</td><td><b>2.77</b> overall · spec quality 2 · review checkpoints 3</td></tr>
+<tr><td>Scores 1–5 (†)</td><td>Course correction 4 · adaptability 3 · visibility 4</td><td>Course correction 2 · adaptability 2 · visibility 2</td></tr>
+<tr class="band"><td>Brownfield PR fit (*)</td><td>Natural when current behavior is in maintained specs</td><td>Usable, but heavy for small PRs</td></tr>
+<tr><td>Two coding agents (*)</td><td>Shared delta convention gives both one change record</td><td>Team must keep both agents’ artifacts consistent</td></tr>
+<tr class="band"><td>Regression context (*)</td><td>Living specs show what must not change</td><td>No single current-state baseline unless maintained</td></tr>
 </table>
 <div class="rule">
-<p style="font-size:28px;color:#13203A"><b>Recommendation:</b> start with OpenSpec, provided specs stay accurate, changes are archived and every PR links its delta. Spec Kit fits greenfield and large initiatives. Neither replaces review, tests, CI or verdict policy.</p>
+<p style="font-size:24px;color:#13203A"><b>For RIA (*):</b> start with OpenSpec, if specs stay accurate and every PR links its delta. Neither tool replaces review, tests or CI.</p>
 </div>
 <div class="foot"><p>RIA × OpenSpec</p><div class="pageno"></div></div>
-<aside>Validate the choice in the pilot. The Jira-to-PR agent links its ticket to the OpenSpec change; Devin-authored PRs supply equivalent requirements and a linked delta. RIA verifies the diff against both rather than trusting either agent kept them in sync.</aside>
+<aside>Open with the general idea: in SDD the spec is the contract that agents and reviewers work from. The first rows compare the tools in general; the starred rows are why OpenSpec fits RIA. The (†) scores come from one practitioner's hands-on test of BMAD, BMAD Quick, Spec Kit and OpenSpec; the author calls them highly opinionated and matched to their own requirements. Not shown: both scored 5 on time to pull request, parallel development and cost; AI coding tool compatibility was OpenSpec 5, Spec Kit 4. Overhead: OpenSpec's change loop is lighter but depends on keeping specs current; Spec Kit adds planning stages that pay off on bigger changes. Validate the choice in the pilot. The Jira-to-PR agent links its ticket to the OpenSpec change; Devin-authored PRs supply equivalent requirements and a linked delta. RIA verifies the diff against both rather than trusting either agent kept them in sync.</aside>
 </section>
 <section id="appendix-b" class="alt">
 <div class="head">
@@ -928,8 +937,8 @@ body:hover #bar,#bar.show{opacity:1}
 </section>
 </div>
 <div id="notes"></div>
-<div id="bar"><span>OpenSpec &amp; RIA · ← → to navigate · N notes · F fullscreen · Ctrl+P for PDF</span>
-<span><span id="count"></span><button id="prev">Prev</button><button id="next">Next</button><button id="nbtn">Notes</button><button id="fbtn">Full screen</button></span></div>
+<div id="bar"><span>OpenSpec &amp; RIA · ← → to navigate · T contents · N notes · F fullscreen · Ctrl+P for PDF</span>
+<span><span id="count"></span><button id="prev">Prev</button><button id="next">Next</button><button id="tocbtn" title="Table of contents (T)">TOC</button><button id="nbtn">Notes</button><button id="fbtn">Full screen</button></span></div>
 <script>
 
 const ICONS = {"Warning": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/></svg>", "Code": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 18 6-6-6-6M8 6l-6 6 6 6\"/></svg>", "Lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>", "Database": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3\"/></svg>"};
@@ -959,6 +968,7 @@ addEventListener('keydown', e => {
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
   else if (e.key === 'Home') show(0);
   else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 't' || e.key === 'T') goToc();
   else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('show');
   else if (e.key === 'f' || e.key === 'F') toggleFull();
 });
@@ -969,6 +979,10 @@ addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: tr
 addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); tx = null; });
 document.getElementById('prev').onclick = () => show(cur - 1);
 document.getElementById('next').onclick = () => show(cur + 1);
+const tocIdx = slides.findIndex(s => s.id === 'toc');
+function goToc() { if (tocIdx >= 0) show(tocIdx); }
+const tocBtn = document.getElementById('tocbtn');
+if (tocIdx < 0) tocBtn.style.display = 'none'; else tocBtn.onclick = goToc;
 document.getElementById('nbtn').onclick = () => notes.classList.toggle('show');
 document.getElementById('fbtn').onclick = toggleFull;
 addEventListener('resize', fit);
