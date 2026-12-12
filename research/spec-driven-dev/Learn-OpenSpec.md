@@ -50,6 +50,8 @@ Run these in the environment where `openspec` is installed.
 | `openspec validate <name> --strict` | check a change; `openspec validate --specs` checks the main specs |
 | `openspec new change <name>` | scaffold an empty change |
 | `openspec archive <name> --yes` | sync specs and archive (the skill is preferred) |
+| `openspec view` | OpenSpec dashboard - specs and changes at a glance |
+
 
 ## The terms
 
